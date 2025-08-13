@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Competency Framework | Contentstack</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="75" cy="25" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="25" cy="75" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffffff, #f0f8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .header-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Navigation */
+        .nav {
+            background: #ffffff;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            margin: 3rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #2d3748;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #718096;
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Overview Cards */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .overview-card {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+
+        .overview-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .overview-card p {
+            color: #4a5568;
+            line-height: 1.7;
+        }
+
+        /* Competency Pillars */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .pillar-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .pillar-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .pillar-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+        }
+
+        .pillar-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+
+        .pillar-card h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        /* Career Levels */
+        .levels-container {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .level-badge {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .level-badge:hover {
+            border-color: #667eea;
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .level-number {
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .level-title {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .level-subtitle {
+            font-size: 0.85rem;
+            color: #718096;
+        }
+
+        /* Interactive Sections */
+        .interactive-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            display: none;
+        }
+
+        .interactive-section.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Competency Details */
+        .competency-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .competency-table th,
+        .competency-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .competency-table th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .competency-table tr:hover {
+            background: #f7fafc;
+        }
+
+        /* Progress Indicators */
+        .progress-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 16px;
+            margin: 3rem 0;
+        }
+
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .progress-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .progress-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4ade80, #22c55e);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        /* Resources Section */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .resource-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .resource-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .resource-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2d3748;
+            color: white;
+            padding: 3rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Utilities */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-content {
+                flex-direction: column;
+                height: auto;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>Engineering Competency Framework</h1>
+            <p class="header-subtitle">Navigate your career journey with clarity, confidence, and strategic direction</p>
+            
+            <div class="header-stats">
+                <div class="stat-card">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Career Levels</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Core Competency Areas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">Specific Skills</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Growth Opportunities</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="nav-logo">🏗️ Career Framework</div>
+            <ul class="nav-links">
+                <li><a href="#overview" class="nav-link active" data-section="overview">Overview</a></li>
+                <li><a href="#competencies" class="nav-link" data-section="competencies">Competencies</a></li>
+                <li><a href="#levels" class="nav-link" data-section="levels">Career Levels</a></li>
+                <li><a href="#assessment" class="nav-link" data-section="assessment">Self-Assessment</a></li>
+                <li><a href="#resources" class="nav-link" data-section="resources">Resources</a></li>
+                <li><a href="#faqs" class="nav-link" data-section="faqs">FAQs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Overview Section -->
+        <section id="overview" class="interactive-section active">
+            <div class="section">
+                <h2 class="section-title">What Are Competencies?</h2>
+                <p class="section-subtitle">Competencies are the foundation of professional growth - combining knowledge, skills, behaviors, and attributes needed to excel in your role.</p>
+                
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <h3>🧠 Knowledge</h3>
+                        <p>What you know - the technical concepts, frameworks, and domain expertise that form the foundation of your work.</p>
+                    </div>
+                    <div class="overview-card">
+                        <h3>🛠️ Skills</h3>
+                        <p>What you can do - the practical abilities and technical competencies you can apply to solve problems and deliver results.</p>
+                    </div>
+                    <div class="overview-card">
+                        <h3>🎭 Behaviors</h3>
+                        <p>How you act - the observable actions and approaches you take in various professional situations and challenges.</p>
+                    </div>
+                    <div class="overview-card">
+                        <h3>✨ Attributes</h3>
+                        <p>Your personal traits - the inherent qualities and characteristics that define your professional persona and working style.</p>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <h3>Why Use the Competency Framework?</h3>
+                    <div class="progress-grid">
+                        <div class="progress-card">
+                            <h4>📍 Clear Expectations</h4>
+                            <p>Understand exactly what's expected at your level and what it takes to advance</p>
+                        </div>
+                        <div class="progress-card">
+                            <h4>🎯 Focused Growth</h4>
+                            <p>Identify specific areas for development and create targeted improvement plans</p>
+                        </div>
+                        <div class="progress-card">
+                            <h4>🤝 Aligned Conversations</h4>
+                            <p>Enable meaningful career discussions with managers using shared language</p>
+                        </div>
+                        <div class="progress-card">
+                            <h4>🚀 Career Progression</h4>
+                            <p>Map multiple paths for advancement beyond traditional hierarchical structures</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Competencies Section -->
+        <section id="competencies" class="interactive-section">
+            <div class="section">
+                <h2 class="section-title">Core Competency Areas</h2>
+                <p class="section-subtitle">Five interconnected pillars that drive engineering excellence and career growth</p>
+                
+                <div class="pillars-grid">
+                    <div class="pillar-card" data-pillar="technical">
+                        <div class="pillar-icon">🛠️</div>
+                        <h4>Technical Execution</h4>
+                        <p>Build Quality & Engineer Solutions - Deliver high-quality, reliable software by writing, reviewing, and releasing code to agreed standards and timelines.</p>
+                    </div>
+                    <div class="pillar-card" data-pillar="problem-solving">
+                        <div class="pillar-icon">🧩</div>
+                        <h4>Problem Solving & Innovation</h4>
+                        <p>Analyze complex challenges and design creative, scalable solutions that improve products, systems, or processes.</p>
+                    </div>
+                    <div class="pillar-card" data-pillar="collaboration">
+                        <div class="pillar-icon">🤝</div>
+                        <h4>Collaboration & Influence</h4>
+                        <p>Work effectively with peers and stakeholders, communicate clearly, and build trust to drive shared outcomes.</p>
+                    </div>
+                    <div class="pillar-card" data-pillar="leadership">
+                        <div class="pillar-icon">👥</div>
+                        <h4>Leadership & People Development</h4>
+                        <p>Guide, mentor, and inspire others while providing clarity, direction, and performance support.</p>
+                    </div>
+                    <div class="pillar-card" data-pillar="growth">
+                        <div class="pillar-icon">🚀</div>
+                        <h4>Self-Mastery & Growth</h4>
+                        <p>Continuously learn, adapt to change, and take ownership for your impact, ethics, and professional growth.</p>
+                    </div>
+                </div>
+
+                <div class="levels-container">
+                    <h3>Competency Skills Distribution by Level</h3>
+                    <p style="color: #718096; margin-bottom: 1rem;">How skills evolve as you progress through your career</p>
+                    
+                    <div style="background: white; border-radius: 12px; padding: 2rem; margin: 1rem 0;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; text-align: center;">
+                            <div>
+                                <div style="font-weight: 600; color: #2d3748; margin-bottom: 0.5rem;">Technical Skills</div>
+                                <div style="font-size: 0.9rem; color: #718096;">75% → 5%</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 75%; background: linear-gradient(90deg, #3b82f6, #1d4ed8);"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600; color: #2d3748; margin-bottom: 0.5rem;">Business Skills</div>
+                                <div style="font-size: 0.9rem; color: #718096;">10% → 27%</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 27%; background: linear-gradient(90deg, #10b981, #059669);"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600; color: #2d3748; margin-bottom: 0.5rem;">People Skills</div>
+                                <div style="font-size: 0.9rem; color: #718096;">10% → 28%</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 28%; background: linear-gradient(90deg, #f59e0b, #d97706);"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600; color: #2d3748; margin-bottom: 0.5rem;">Leadership Skills</div>
+                                <div style="font-size: 0.9rem; color: #718096;">5% → 40%</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 40%; background: linear-gradient(90deg, #8b5cf6, #7c3aed);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Career Levels Section -->
+        <section id="levels" class="interactive-section">
+            <div class="section">
+                <h2 class="section-title">Career Progression Levels</h2>
+                <p class="section-subtitle">Six levels of professional growth with clear expectations and advancement criteria</p>
+                
+                <div class="levels-grid">
+                    <div class="level-badge" data-level="1">
+                        <div class="level-number">1</div>
+                        <div class="level-title">Foundational</div>
+                        <div class="level-subtitle">Associate Software Engineer</div>
+                    </div>
+                    <div class="level-badge" data-level="2">
+                        <div class="level-number">2</div>
+                        <div class="level-title">Capable</div>
+                        <div class="level-subtitle">Software Engineer I</div>
+                    </div>
+                    <div class="level-badge" data-level="3">
+                        <div class="level-number">3</div>
+                        <div class="level-title">Proficient</div>
+                        <div class="level-subtitle">Software Engineer II</div>
+                    </div>
+                    <div class="level-badge" data-level="4">
+                        <div class="level-number">4</div>
+                        <div class="level-title">Advanced</div>
+                        <div class="level-subtitle">Senior Software Engineer</div>
+                    </div>
+                    <div class="level-badge" data-level="5">
+                        <div class="level-number">5</div>
+                        <div class="level-title">Inspirational</div>
+                        <div class="level-subtitle">Principal Engineer</div>
+                    </div>
+                    <div class="level-badge" data-level="6">
+                        <div class="level-number">6</div>
+                        <div class="level-title">Transformational</div>
+                        <div class="level-subtitle">Architect/Director</div>
+                    </div>
+                </div>
+
+                <div id="level-details" style="margin-top: 2rem;">
+                    <div style="background: #f7fafc; padding: 2rem; border-radius: 12px; text-align: center; color: #718096;">
+                        <p>Click on any level above to explore detailed expectations and competency requirements</p>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <h3>The Ropes and Knots Metaphor</h3>
+                    <div class="progress-grid">
+                        <div class="progress-card">
+                            <h4>1. Foundational</h4>
+                            <p>Learns about ropes and knots. Simple tasks, bug fixes, code under supervision.</p>
+                        </div>
+                        <div class="progress-card">
+                            <h4>3. Proficient</h4>
+                            <p>Calculates rope strength. Proficient in languages/frameworks, designs features, mentors juniors.</p>
+                        </div>
+                        <div class="progress-card">
+                            <h4>5. Inspirational</h4>
+                            <p>Understands rope making. Oversees projects, technical vision, guides through complex problems.</p>
+                        </div>
+                        <div class="progress-card">
+                            <h4>6. Transformational</h4>
+                            <p>Invents Nylon and files a Patent. Sets organizational tech direction, strategic decisions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Self-Assessment Section -->
+        <section id="assessment" class="interactive-section">
+            <div class="section">
+                <h2 class="section-title">Self-Assessment Tool</h2>
+                <p class="section-subtitle">Evaluate your current competency level and identify areas for growth</p>
+                
+                <div style="background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin: 2rem 0;">
+                    <h3 style="margin-bottom: 2rem; color: #2d3748;">How to Use the Framework for Self-Assessment</h3>
+                    
+                    <div class="overview-grid">
+                        <div class="overview-card">
+                            <h3>1. Know the Levels</h3>
+                            <p>Understand skills and behaviors at each level. Review the detailed competency descriptions for your current and target roles.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3>2. Assess Yourself</h3>
+                            <p>Honestly evaluate your strengths and gaps. Use specific examples from your recent work to support your assessment.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3>3. Set & Align Goals</h3>
+                            <p>Align personal development goals with role and organizational priorities. Focus on 3-5 critical competencies per cycle.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3>4. Plan Development</h3>
+                            <p>Create specific actions, identify resources, and set realistic timelines for improvement.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3>5. Seek Feedback</h3>
+                            <p>Regularly gather input from managers, peers, and mentors on your progress and areas for growth.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3>6. Track Progress</h3>
+                            <p>Monitor advancement against your development plan and celebrate milestones along the way.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 2rem; border-radius: 16px; margin: 2rem 0;">
+                    <h3>Quick Assessment Questions</h3>
+                    <div style="display: grid; gap: 1rem; margin-top: 1rem;">
+                        <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;">
+                            <strong>Which two competencies would make the biggest difference to your performance if improved?</strong>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;">
+                            <strong>How do these competencies show up in your current projects?</strong>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;">
+                            <strong>What would exceeding expectations look like for you in your key competency areas?</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #f7fafc; padding: 2rem; border-radius: 12px; margin: 2rem 0;">
+                    <h3 style="color: #2d3748; margin-bottom: 1rem;">Engineering Org Goals Connection</h3>
+                    <p style="color: #4a5568; margin-bottom: 1rem;">Connect your competency development with FY26 organizational goals:</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                        <div style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #10b981;">
+                            <strong>Stable Product</strong><br>
+                            <small>Bug Count &lt; 40, Resolution Rate &lt; 45 days</small>
+                        </div>
+                        <div style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #3b82f6;">
+                            <strong>Efficient Process</strong><br>
+                            <small>4 Hr Prod CI/CD, Predictable Releases &gt; 90%</small>
+                        </div>
+                        <div style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #8b5cf6;">
+                            <strong>Enterprise Innovation</strong><br>
+                            <small>AI Platform, Visual Studio, Open Source Apps</small>
+                        </div>
+                        <div style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #f59e0b;">
+                            <strong>Resilient Cloud</strong><br>
+                            <small>COGS ≤ 87.5%, Incidents &lt; 18, Peak Season Ready</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="interactive-section">
+            <div class="section">
+                <h2 class="section-title">Resources & Tools</h2>
+                <p class="section-subtitle">Everything you need to navigate your competency journey</p>
+                
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">📊</div>
+                        <h3>Competency Framework</h3>
+                        <p>Complete framework with detailed competencies for each career level and role track.</p>
+                        <a href="#" class="btn" style="margin-top: 1rem; display: inline-block;">Access Framework</a>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">🎯</div>
+                        <h3>SkillCycle Platform</h3>
+                        <p>Track progress against competencies and map skill gaps to learning resources.</p>
+                        <a href="https://app.skillcycle.com/home" class="btn" style="margin-top: 1rem; display: inline-block;">Open SkillCycle</a>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">📋</div>
+                        <h3>Manager's Guide</h3>
+                        <p>Comprehensive guide for managers on using the framework in career conversations.</p>
+                        <a href="#" class="btn" style="margin-top: 1rem; display: inline-block;">Manager Guide</a>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">🎓</div>
+                        <h3>Learning Resources</h3>
+                        <p>Curated training programs, workshops, and mentorship opportunities.</p>
+                        <a href="#" class="btn" style="margin-top: 1rem; display: inline-block;">Explore Learning</a>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">📈</div>
+                        <h3>Org Goals FY26</h3>
+                        <p>Current engineering organizational goals and how they connect to competencies.</p>
+                        <a href="#" class="btn" style="margin-top: 1rem; display: inline-block;">View Goals</a>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">💬</div>
+                        <h3>Facilitation Guide</h3>
+                        <p>Tools and templates for leading competency conversations in your team.</p>
+                        <a href="#" class="btn" style="margin-top: 1rem; display: inline-block;">Get Guide</a>
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%); padding: 2rem; border-radius: 16px; margin: 2rem 0;">
+                    <h3 style="color: #2d3748; margin-bottom: 1rem;">Next Steps</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                        <div style="background: white; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #667eea;">
+                            <strong>1. Start with Org Goals</strong><br>
+                            <small style="color: #718096;">Review the latest Engineering Org Goals at the start of each cycle.</small>
+                        </div>
+                        <div style="background: white; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #667eea;">
+                            <strong>2. Map to Competencies</strong><br>
+                            <small style="color: #718096;">Identify which competencies are most relevant for delivering those goals.</small>
+                        </div>
+                        <div style="background: white; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #667eea;">
+                            <strong>3. Update Goals in SkillCycle</strong><br>
+                            <small style="color: #718096;">Add or adjust your goals to align with org priorities and competencies.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQs Section -->
+        <section id="faqs" class="interactive-section">
+            <div class="section">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Get answers to common questions about the competency framework</p>
+                
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div class="faq-item" style="background: white; margin: 1rem 0; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden;">
+                        <div class="faq-question" style="padding: 1.5rem; background: #667eea; color: white; cursor: pointer; font-weight: 600;">
+                            What's the difference between org goals and competencies?
+                        </div>
+                        <div class="faq-answer" style="padding: 1.5rem; display: none;">
+                            <strong>Org goals</strong> = the "what" → high-level outcomes we want to achieve this year.<br>
+                            <strong>Competencies</strong> = the "how" → skills, behaviors, and mindsets that enable us to deliver those outcomes.
+                            Both should be used together: goals set direction, competencies guide execution and growth.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item" style="background: white; margin: 1rem 0; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden;">
+                        <div class="faq-question" style="padding: 1.5rem; background: #667eea; color: white; cursor: pointer; font-weight: 600;">
+                            How do I know which competencies apply to me?
+                        </div>
+                        <div class="faq-answer" style="padding: 1.5rem; display: none;">
+                            Review the competencies for your current level and understand the next-level expectations if you're preparing for growth. 
+                            Discuss with your manager to prioritize focus areas based on your role and current context. Not all competencies will be equally relevant every quarter.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item" style="background: white; margin: 1rem 0; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden;">
+                        <div class="faq-question" style="padding: 1.5rem; background: #667eea; color: white; cursor: pointer; font-weight: 600;">
+                            What's the difference between "Meets" and "Exceeds" expectations?
+                        </div>
+                        <div class="faq-answer" style="padding: 1.5rem; display: none;">
+                            <strong>Meets</strong> → Consistently delivers at the level expected for your role.<br>
+                            <strong>Exceeds</strong> → Consistently performs above your level with broader scope, higher complexity, or organization-wide impact.
+                            One-off wins ≠ Exceeds. This requires sustained, demonstrated readiness for the next level.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item" style="background: white; margin: 1rem 0; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden;">
+                        <div class="faq-question" style="padding: 1.5rem; background: #667eea; color: white; cursor: pointer; font-weight: 600;">
+                            Why is there no weightage or scoring for competencies?
+                        </div>
+                        <div class="faq-answer" style="padding: 1.5rem; display: none;">
+                            We've avoided numerical scoring because growth is not purely quantitative, competency importance varies by role and timing, 
+                            and overweighting metrics can undervalue qualitative impact. The framework maintains flexibility across teams and contexts.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item" style="background: white; margin: 1rem 0; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden;">
+                        <div class="faq-question" style="padding: 1.5rem; background: #667eea; color: white; cursor: pointer; font-weight: 600;">
+                            How often should I review my competencies?
+                        </div>
+                        <div class="faq-answer" style="padding: 1.5rem; display: none;">
+                            At minimum: mid-year and end-of-year reviews, whenever your role or responsibilities change, 
+                            and quarterly check-ins with your manager to recalibrate focus areas.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item" style="background: white; margin: 1rem 0; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden;">
+                        <div class="faq-question" style="padding: 1.5rem; background: #667eea; color: white; cursor: pointer; font-weight: 600;">
+                            How does this tie to SkillCycle?
+                        </div>
+                        <div class="faq-answer" style="padding: 1.5rem; display: none;">
+                            SkillCycle helps track progress against competencies, map skill gaps to targeted learning resources, 
+                            and visualize your career trajectory over time. It's the platform where you'll document and monitor your competency development.
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin: 3rem 0; padding: 2rem; background: #f7fafc; border-radius: 12px;">
+                    <h3 style="color: #2d3748; margin-bottom: 1rem;">Need More Help?</h3>
+                    <p style="color: #718096; margin-bottom: 1rem;">For additional questions or guidance on applying the framework</p>
+                    <p><strong>Contact:</strong> Ronak Mehta or Nirav Patel</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">Competency Framework</a>
+                <a href="https://app.skillcycle.com/home">SkillCycle</a>
+                <a href="#">Manager Resources</a>
+                <a href="#">Learning & Development</a>
+                <a href="#">Engineering Org Goals</a>
+                <a href="#">Support</a>
+            </div>
+            <p style="color: #a0aec0; font-size: 0.9rem; margin-top: 1rem;">
+                © 2025 Contentstack Inc. | Engineering Competency Framework v1.0
+            </p>
+            <p style="color: #718096; font-size: 0.8rem; margin-top: 0.5rem;">
+                Navigate your career journey with clarity and confidence
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.interactive-section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and sections
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show corresponding section
+                    const targetSection = document.getElementById(this.dataset.section);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                    }
+                });
+            });
+            
+            // FAQ functionality
+            document.querySelectorAll('.faq-question').forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const isOpen = answer.style.display === 'block';
+                    
+                    // Close all other FAQ items
+                    document.querySelectorAll('.faq-answer').forEach(a => {
+                        a.style.display = 'none';
+                    });
+                    
+                    // Toggle current item
+                    answer.style.display = isOpen ? 'none' : 'block';
+                });
+            });
+            
+            // Level details functionality
+            document.querySelectorAll('.level-badge').forEach(badge => {
+                badge.addEventListener('click', function() {
+                    const level = this.dataset.level;
+                    const detailsContainer = document.getElementById('level-details');
+                    
+                    const levelDetails = {
+                        '1': {
+                            title: 'Level 1: Foundational',
+                            role: 'Associate Software Engineer',
+                            description: 'Beginning your engineering journey with basic tasks and learning fundamentals.',
+                            skills: [
+                                'Learns to break down tasks into manageable units',
+                                'Shows reliability in delivering assigned tasks',
+                                'Receives feedback constructively and applies it',
+                                'Participates actively in team activities',
+                                'Understands basic business concepts'
+                            ]
+                        },
+                        '2': {
+                            title: 'Level 2: Capable',
+                            role: 'Software Engineer I',
+                            description: 'Independent work on small-medium projects with understanding of software lifecycle.',
+                            skills: [
+                                'Breaks down tasks for projects into manageable units',
+                                'Demonstrates reliability in delivering tasks',
+                                'Provides feedback constructively to peers',
+                                'Works effectively in a team',
+                                'Applies business concepts effectively'
+                            ]
+                        },
+                        '3': {
+                            title: 'Level 3: Proficient',
+                            role: 'Software Engineer II',
+                            description: 'Proficient in languages/frameworks, designs/implements features, mentors juniors.',
+                            skills: [
+                                'Leads task breakdown for projects',
+                                'Ensures reliability in task delivery',
+                                'Delivers constructive feedback to team members',
+                                'Leads team activities and collaborates effectively',
+                                'Demonstrates strong business acumen'
+                            ]
+                        },
+                        '4': {
+                            title: 'Level 4: Advanced',
+                            role: 'Senior Software Engineer',
+                            description: 'Leads projects, makes architectural decisions, handles critical system components.',
+                            skills: [
+                                'Leads task breakdown with minimal supervision',
+                                'Takes full accountability for project outcomes',
+                                'Provides actionable feedback fostering improvement',
+                                'Builds strong relationships across teams',
+                                'Contributes to strategic initiatives'
+                            ]
+                        },
+                        '5': {
+                            title: 'Level 5: Inspirational',
+                            role: 'Principal Engineer',
+                            description: 'Oversees projects, provides technical vision, guides through complex problems.',
+                            skills: [
+                                'Oversees task breakdown for complex projects',
+                                'Takes full accountability for team performance',
+                                'Fosters culture of continuous improvement',
+                                'Acts as role model for collaboration',
+                                'Drives business results through strategic work'
+                            ]
+                        },
+                        '6': {
+                            title: 'Level 6: Transformational',
+                            role: 'Architect/Director',
+                            description: 'Sets organizational tech direction, mentors leaders, makes strategic decisions.',
+                            skills: [
+                                'Defines breakdown for large-scale projects',
+                                'Establishes culture of reliability across teams',
+                                'Provides strategic guidance and mentorship',
+                                'Builds relationships to drive initiatives',
+                                'Leads strategic initiatives for business growth'
+                            ]
+                        }
+                    };
+                    
+                    const details = levelDetails[level];
+                    if (details) {
+                        detailsContainer.innerHTML = `
+                            <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                                <h3 style="color: #2d3748; margin-bottom: 1rem; font-size: 1.5rem;">${details.title}</h3>
+                                <p style="color: #667eea; font-weight: 600; margin-bottom: 1rem; font-size: 1.1rem;">${details.role}</p>
+                                <p style="color: #4a5568; margin-bottom: 2rem; line-height: 1.6;">${details.description}</p>
+                                
+                                <h4 style="color: #2d3748; margin-bottom: 1rem;">Key Expectations:</h4>
+                                <ul style="color: #4a5568; line-height: 1.8; padding-left: 1.5rem;">
+                                    ${details.skills.map(skill => `<li>${skill}</li>`).join('')}
+                                </ul>
+                                
+                                <div style="margin-top: 2rem; padding: 1rem; background: #f7fafc; border-radius: 8px; border-left: 4px solid #667eea;">
+                                    <small style="color: #718096;">
+                                        <strong>Note:</strong> This is a summary view. Click "Access Framework" in Resources for complete competency details.
+                                    </small>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+            });
+            
+            // Pillar cards click functionality
+            document.querySelectorAll('.pillar-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const pillar = this.dataset.pillar;
+                    
+                    // You could expand this to show detailed competency information
+                    // For now, it just provides visual feedback
+                    card.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        card.style.transform = 'translateY(-2px)';
+                    }, 150);
+                });
+            });
+            
+            // Smooth progress bar animations on scroll
+            const observeElements = document.querySelectorAll('.progress-fill');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.transform = 'scaleX(1)';
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            observeElements.forEach(el => observer.observe(el));
+            
+            // Add some interactive hover effects
+            document.querySelectorAll('.overview-card, .resource-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(-4px) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
